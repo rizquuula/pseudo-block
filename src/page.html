@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout flow · Pseudo Block</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!-- symbols --></defs></svg>
+  <header>
+    <div class="brand">
+      <svg width="35" height="36" viewBox="0 0 36 36" fill="#202124" stroke="#202124" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 22l15-8 15 8v4L18 34 3 26z"/>
+        <path d="M3 15l15-8 15 8v4L18 27 3 19z" fill="white"/>
+        <path d="M3 10l15-8 15 8v3L18 21 3 13z" fill="#ffca2b"/>
+        <path d="M3 10l15 8 15-8-15-8z" fill="#ffdb51"/>
+      </svg>
+      <span>Pseudo Block</span>
+    </div>
+    <span class="slash">/</span>
+    <button id="project" title="Project options"><span></span><i data-icon="chevron-down"></i></button>
+    <div class="push"></div>
+    <div id="saved"><i data-icon="cloud-check"></i><span>Saved locally</span></div>
+    <div id="history"><button aria-label="Undo" title="Undo (⌘/Ctrl Z)" id="undo"><i data-icon="undo-2"></i></button><button aria-label="Redo" title="Redo (⌘/Ctrl Shift Z)" id="redo"><i data-icon="redo-2"></i></button></div>
+    <button class="outline-button" id="share" aria-label="Share"><i data-icon="share-2"></i><span>Share</span></button>
+    <button class="primary" id="brief"><i data-icon="square-terminal"></i>Agent brief</button>
+  </header>
+  <main>
+    <div id="canvas" aria-label="Flow canvas">
+      <div id="world">
+        <svg id="wires" aria-hidden="true"></svg>
+        <div id="blocks"></div>
+        <div id="hint">Click a block to explore
+          <svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M47 2C46 25 18 2 22 19C26 31 47 10 31 13S10 29 13 47M4 36L13 48 21 36"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div id="outline" hidden></div>
+    <div class="float switch" id="views" aria-label="View">
+      <button id="canvasView" aria-pressed="true"><i data-icon="workflow"></i>Canvas</button>
+      <button id="outlineView" aria-pressed="false"><i data-icon="list-tree"></i>Outline</button>
+    </div>
+    <div id="depth" class="float switch" aria-label="Level of detail">
+      <span><i data-icon="layers"></i>Depth</span>
+      <button>Overview</button><button aria-pressed="true">Flow</button><button>Details</button>
+    </div>
+    <div id="zoom" class="float">
+      <button aria-label="Zoom out" title="Zoom out (−)" id="minus"><i data-icon="minus"></i></button>
+      <button id="percent" title="Reset zoom">100%</button>
+      <button aria-label="Zoom in" title="Zoom in (+)" id="plus"><i data-icon="plus"></i></button>
+      <b></b>
+      <button aria-label="Fit to screen" title="Fit to screen (F)" id="fit"><i data-icon="scan"></i></button>
+    </div>
+    <div id="tools" class="float" aria-label="Canvas tools">
+      <button aria-label="Select" aria-pressed="true" title="Select (V)" id="select"><i data-icon="mouse-pointer-2"></i></button>
+      <button aria-label="Pan" aria-pressed="false" title="Pan (H)" id="pan"><i data-icon="hand"></i></button>
+      <button aria-label="Connect" aria-pressed="false" title="Connect blocks (C)" id="connect"><i data-icon="spline"></i></button>
+      <b></b>
+      <button id="add" title="Add block (N)"><i data-icon="plus"></i>Add block</button>
+    </div>
+    <button class="float" aria-label="Help" id="help" title="Canvas guide">?</button>
+  </main>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script>/* bundle */</script>
+  <!-- notices -->
+</body>
+</html>
